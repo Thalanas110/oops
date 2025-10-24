@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Random Rush — Chalkboard Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="board">
+    
+  <div class="doodle" style="top:5%; left:10%;">Σ</div>
+  <div class="doodle" style="top:20%; left:80%;">√</div>
+  <div class="doodle" style="bottom:10%; left:15%;">π</div>
+  <div class="doodle" style="top:60%; right:10%;">∞</div>
+  <div class="doodle" style="top:30%; right:30%;">101010</div>
+  <div class="doodle" style="bottom:10%; right:25%;">XQF</div>
+  <div class="doodle" style="bottom:30%; left:50%;">LOR</div>
+  <div class="doodle" style="top:5%; right:30%;">★</div>
+  <div class="doodle" style="top:60%; left:5%;">(a × X + c) % m</div>
+  <div class="doodle" style="top:40%; left:5%;">~~</div>
+  <div class="doodle" style="top:30%; left:15%;">%</div>
+  <div class="doodle" style="top:10%; left:20%;">{}</div>
+  <div class="doodle" style="top:15%; left:35%;">//</div>
+  <div class="doodle" style="top:20%; left:5%;">/*</div>
+  <div class="doodle" style="top:25%; right:5%;">!=</div>
+  <div class="doodle" style="bottom:25%; right:20%;">+</div>
+  <div class="doodle" style="bottom:50%; right:10%;">Xₙ₊₁</div>
+
+    <div id="cover">
+      <h1>Random Rush</h1>
+      <p>Guess the missing number before time runs out!</p>
+      <button id="startBtn">Let's Begin!</button>
+    </div>
+
+    <div id="game">
+      <h2>Level <span id="level">1</span> / 100</h2>
+
+      <div id="timer">
+        <span id="timerText">05:00</span>
+        <div id="timerBar"></div>
+      </div>
+
+      <p>Clue: next = (a × X + c) % m</p>
+      <div id="params"></div>
+      <div id="sequence">_ _ _ _ _ _</div>
+
+      <input id="guess" placeholder="Enter missing number" />
+      <div id="buttonsRow">
+        <button id="submitBtn">Submit</button>
+        <button id="showProcessBtn">Show Process</button>
+        <button id="hintBtn">Hint</button>
+        <button id="rushToggleBtn">Switch to Rush Mode</button>
+      </div>
+
+      <div id="process"></div>
+      <div class="feedback" id="feedback"></div>
+      <div id="score">Score: 0 | Best: 0 | Combo: 0</div>
+    </div>
+
+    
+    <div id="chalkMessage"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

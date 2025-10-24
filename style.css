@@ -1,0 +1,191 @@
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+  background-color: #1c3b2b;
+  background-image: radial-gradient(rgba(39, 30, 30, 0) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #f7f7ef;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#board {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  height: 85%;
+  background-color: #123826;
+  border: 20px solid #d29360;
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.5), 0 0 20px rgba(0,0,0,0.3);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes chalkWrite {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#cover p,
+#game p {
+  animation: chalkWrite 1.5s ease-in;
+}
+
+.doodle {
+  position: absolute;
+  color: rgba(255,255,255,0.15);
+  font-size: 24px;
+  animation:
+    float 8s ease-in-out infinite,   
+    glow 4s ease-in-out infinite;   
+}
+
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(2px, -3px) rotate(0.5deg);
+  }
+  50% {
+    transform: translate(-2px, 3px) rotate(-0.5deg);
+  }
+  75% {
+    transform: translate(1px, -2px) rotate(0.3deg);
+  }
+}
+
+
+
+
+#cover, #game {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+#cover {
+  background: rgba(18,56,38,0.9);
+}
+#cover h1 {
+  font-size: 70px;
+  color: #fffbe6;
+  text-shadow: 2px 2px #000;
+}
+#cover button {
+  background: #fff3d9;
+  color: #1b1b1b;
+  font-weight: bold;
+  font-size: 22px;
+  padding: 14px 35px;
+  border: none;
+  border-radius: 12px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+#cover button:hover {
+  background: #ffe48f;
+  transform: scale(1.05);
+}
+
+#game { display:none; color:#fff; }
+
+#sequence {
+  font-size: 32px;
+  margin: 20px 0;
+  letter-spacing: 6px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 18px;
+  text-align: center;
+}
+
+button {
+  margin: 6px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #fff3d9;
+  color: #1b1b1b;
+  border: none;
+}
+button:hover { background: #ffe48f; }
+
+#buttonsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+#showProcessBtn {
+  background: transparent;
+  border: 1px dashed #fff;
+  color: #fff;
+}
+
+#process {
+  background: #fff7d6;
+  color: #1b1b1b;
+  padding: 15px;
+  border-radius: 8px;
+  width: 320px;
+  margin-top: 10px;
+  display: none;
+  text-align: left;
+  font-family: monospace;
+}
+
+#timer {
+  color: #ffe48f;
+  margin: 10px 0;
+  font-weight: bold;
+  position: relative;
+}
+#timerBar {
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 4px;
+  width: 100%;
+  background: #ffe48f;
+  transition: width 0.2s linear;
+  border-radius: 2px;
+}
+
+.feedback { margin-top:10px; font-weight:bold; }
+
+#chalkMessage {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  color: #fffbe6;
+  text-shadow: 2px 2px #000;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  pointer-events: none;
+}
+
+#chalkMessage.show { opacity: 1; }
